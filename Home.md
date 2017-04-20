@@ -47,15 +47,15 @@ We will need 3 servers, running on CentOS 7.1 64 bit with minimal install. All c
 
 4. Start and enable etcd, kube-apiserver, kube-controller-manager and kube-scheduler:
 
-  1. `$ for SERVICES in etcd kube-apiserver kube-controller-manager kube-scheduler; do`
-  2. `systemctl restart $SERVICES`
-  3. `systemctl enable $SERVICES`
-  4. `systemctl status $SERVICES `
-  5. `done`
+   1. `$ for SERVICES in etcd kube-apiserver kube-controller-manager kube-scheduler; do`
+   2. `systemctl restart $SERVICES`
+   3. `systemctl enable $SERVICES`
+   4. `systemctl status $SERVICES `
+   5. `done`
 
 5. Define flannel network configuration in etcd. This configuration will be pulled by flannel service on minions:
 
-  1. `$ etcdctl mk /atomic.io/network/config '{"Network":"172.17.0.0/16"}'`
+   1. `$ etcdctl mk /atomic.io/network/config '{"Network":"172.17.0.0/16"}'`
 
 6. At this point, we should notice that nodes' status returns nothing because we haven’t started any of them yet:
 
@@ -68,48 +68,48 @@ The following steps should be performed on minion1, minion2 and minion3 unless s
 
 1. Install flannel and Kubernetes using yum:
 
-  1. `$ yum -y install flannel kubernetes`
+   1. `$ yum -y install flannel kubernetes`
 
 2. Configure etcd server for flannel service. Update the following line inside /etc/sysconfig/flanneld to connect to the respective master:
 
-  1. `FLANNEL_ETCD="http://192.168.1.100:2379"`
+   1. `FLANNEL_ETCD="http://192.168.1.100:2379"`
 
 3. Configure Kubernetes default config at /etc/kubernetes/config, ensure you update the KUBE_MASTER value to connect to the Kubernetes master API server:
 
-  1. `KUBE_MASTER="--master=http://192.168.1.100:8080"`
+   1. `KUBE_MASTER="--master=http://192.168.1.100:8080"`
 
 4. Configure kubelet service inside /etc/kubernetes/kubelet as below:
 
 **minion1:**
 
- 1. `KUBELET_ADDRESS="--address=0.0.0.0"`
- 2. `KUBELET_PORT="--port=10250"`
-  > `change the hostname to this host’s IP address`
- 3. `KUBELET_HOSTNAME="--hostname_override=192.168.1.104"`
- 4. `KUBELET_API_SERVER="--api_servers=http://192.168.1.100:8080"`
- 5. `KUBELET_ARGS=""`
+   1. `KUBELET_ADDRESS="--address=0.0.0.0"`
+   2. `KUBELET_PORT="--port=10250"`
+    > `change the hostname to this host’s IP address`
+   3. `KUBELET_HOSTNAME="--hostname_override=192.168.1.104"`
+   4. `KUBELET_API_SERVER="--api_servers=http://192.168.1.100:8080"`
+   5. `KUBELET_ARGS=""`
 
   minion2:
 
- 1. `KUBELET_ADDRESS="--address=0.0.0.0"`
- 2. `KUBELET_PORT="--port=10250"`
-  > `change the hostname to this host’s IP address`
- 3. `KUBELET_HOSTNAME="--hostname_override=192.168.1.105"`
- 4. `KUBELET_API_SERVER="--api_servers=http://192.168.1.100:8080"`
- 5. `KUBELET_ARGS=""`
+    1. `KUBELET_ADDRESS="--address=0.0.0.0"`
+    2. `KUBELET_PORT="--port=10250"`
+     > `change the hostname to this host’s IP address`
+    3. `KUBELET_HOSTNAME="--hostname_override=192.168.1.105"`
+    4. `KUBELET_API_SERVER="--api_servers=http://192.168.1.100:8080"`
+    5. `KUBELET_ARGS=""`
 
-** 5. Start and enable kube-proxy, kubelet, docker and flanneld services:**
-  1. `$ for SERVICES in kube-proxy kubelet docker flanneld; do`
-  2. `systemctl restart $SERVICES`
-  3. `systemctl enable $SERVICES`
-  4. `systemctl status $SERVICES `
-  5. `done`
+5. Start and enable kube-proxy, kubelet, docker and flanneld services:**
+    1. `$ for SERVICES in kube-proxy kubelet docker flanneld; do`
+    2. `systemctl restart $SERVICES`
+    3. `systemctl enable $SERVICES`
+    4. `systemctl status $SERVICES `
+    5. `done`
 ### Now login to Kubernetes master node and verify the minions’ status:
 
- 1. `$ kubectl get nodes`
- 2. `NAME      STATUS    AGE`
- 3. `client1   Ready     9d`
- 4. `client2   Ready     9d`
+    1. `$ kubectl get nodes`
+    2. `NAME      STATUS    AGE`
+    3. `client1   Ready     9d`
+    4. `client2   Ready     9d`
 
 
 

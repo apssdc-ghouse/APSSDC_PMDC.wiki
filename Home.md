@@ -54,6 +54,7 @@ We will need 3 servers, running on CentOS 7.1 64 bit with minimal install. All c
   5. `done`
 
 5. Define flannel network configuration in etcd. This configuration will be pulled by flannel service on minions:
+
   1. `$ etcdctl mk /atomic.io/network/config '{"Network":"172.17.0.0/16"}'`
 
 6. At this point, we should notice that nodes' status returns nothing because we haven’t started any of them yet:
@@ -66,12 +67,15 @@ We will need 3 servers, running on CentOS 7.1 64 bit with minimal install. All c
 The following steps should be performed on minion1, minion2 and minion3 unless specified otherwise.
 
 1. Install flannel and Kubernetes using yum:
+
   1. `$ yum -y install flannel kubernetes`
 
 2. Configure etcd server for flannel service. Update the following line inside /etc/sysconfig/flanneld to connect to the respective master:
+
   1. `FLANNEL_ETCD="http://192.168.1.100:2379"`
 
 3. Configure Kubernetes default config at /etc/kubernetes/config, ensure you update the KUBE_MASTER value to connect to the Kubernetes master API server:
+
   1. `KUBE_MASTER="--master=http://192.168.1.100:8080"`
 
 4. Configure kubelet service inside /etc/kubernetes/kubelet as below:
@@ -94,7 +98,7 @@ The following steps should be performed on minion1, minion2 and minion3 unless s
  4. `KUBELET_API_SERVER="--api_servers=http://192.168.1.100:8080"`
  5. `KUBELET_ARGS=""`
 
-5. Start and enable kube-proxy, kubelet, docker and flanneld services:
+** 5. Start and enable kube-proxy, kubelet, docker and flanneld services:**
   1. `$ for SERVICES in kube-proxy kubelet docker flanneld; do`
   2. `systemctl restart $SERVICES`
   3. `systemctl enable $SERVICES`

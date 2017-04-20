@@ -80,7 +80,7 @@ The following steps should be performed on minion1, minion2 and minion3 unless s
 
  1. KUBELET_ADDRESS="--address=0.0.0.0"
  2. KUBELET_PORT="--port=10250"
-  # change the hostname to this host’s IP address
+  `change the hostname to this host’s IP address`
  3. KUBELET_HOSTNAME="--hostname_override=192.168.1.104"
  4. KUBELET_API_SERVER="--api_servers=http://192.168.1.100:8080"
  5. KUBELET_ARGS=""
@@ -89,7 +89,7 @@ The following steps should be performed on minion1, minion2 and minion3 unless s
 
  1. KUBELET_ADDRESS="--address=0.0.0.0"
  2. KUBELET_PORT="--port=10250"
-  # change the hostname to this host’s IP address
+  change the hostname to this host’s IP address
  3. KUBELET_HOSTNAME="--hostname_override=192.168.1.105"
  4. KUBELET_API_SERVER="--api_servers=http://192.168.1.100:8080"
  5. KUBELET_ARGS=""
